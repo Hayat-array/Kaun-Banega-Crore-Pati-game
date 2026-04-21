@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KBC Quiz Game</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+
+    <main class="screen center-screen">
+        <section class="home-shell pop-in">
+            <div class="kbc-emblem" aria-hidden="true">
+                <div class="emblem-ring ring-a"></div>
+                <div class="emblem-ring ring-b"></div>
+                <div class="emblem-core">
+                    <p class="emblem-top">Kaun Banega Crorepati</p>
+                    <h1 class="emblem-title">7 Crore</h1>
+                    <p class="emblem-bottom">Quiz Challenge</p>
+                </div>
+            </div>
+
+            <section class="glass-card home-panel">
+                <p class="kbc-badge">Real KBC Rules Mode</p>
+                <h2 class="home-heading">Test your knowledge under pressure</h2>
+                <p class="hero-text">
+                    17 questions, milestone safe levels, one-time lifelines, and instant game over
+                    if your answer is wrong.
+                </p>
+
+                <div class="feature-chips">
+                    <span class="chip">50-50</span>
+                    <span class="chip">Audience Poll</span>
+                    <span class="chip">Adaptive Timer</span>
+                    <span class="chip">7 Crore Ladder</span>
+                </div>
+
+                <div class="hero-actions">
+                    <a class="btn btn-primary" href="{{ url_for('quiz') }}">Start Game</a>
+                    <button id="musicToggle" class="btn btn-secondary" type="button">Music: Off</button>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

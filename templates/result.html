@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KBC Quiz - Result</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+
+    <main class="screen center-screen">
+        <section class="result-shell pop-in">
+            <aside class="glass-card result-visual">
+                <div class="result-ring result-{{ status_variant }}">
+                    <div class="result-ring-inner">
+                        <p class="ring-label">Prize Progress</p>
+                        <p class="ring-value">{{ progress_percent }}%</p>
+                        <p class="ring-sub">of Rs. {{ max_score_display }}</p>
+                    </div>
+                </div>
+                <p class="kbc-badge result-badge">{{ badge }}</p>
+            </aside>
+
+            <section class="glass-card result-panel">
+                <h1 class="hero-title">Final Winnings</h1>
+                <p class="result-score">Rs. {{ final_score_display }}</p>
+                <p class="hero-text">Maximum Possible: Rs. {{ max_score_display }}</p>
+                <p class="result-message">{{ message }}</p>
+
+                {% if result_reason in ['wrong', 'timeout'] and last_correct_answer %}
+                <p class="result-answer">Correct Answer: {{ last_correct_answer }}</p>
+                {% endif %}
+
+                <div class="result-actions">
+                    <a class="btn btn-primary" href="{{ url_for('restart') }}">Play Again</a>
+                    <a class="btn btn-secondary" href="{{ url_for('home') }}">Home</a>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

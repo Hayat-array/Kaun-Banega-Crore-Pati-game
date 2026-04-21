@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KBC Quiz - Question {{ question_number }}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+
+    <main
+        class="screen quiz-screen"
+        id="quizRoot"
+        data-correct-index="{{ correct_index }}"
+        data-timer="{{ timer_seconds if timer_seconds is not none else '' }}"
+        data-has-timer="{{ '1' if timer_seconds is not none else '0' }}"
+    >
+        <section class="glass-card quiz-card pop-in">
+            <header class="quiz-header">
+                <div>
+                    <p class="muted">Question {{ question_number }} / {{ total_questions }}</p>
+                    <h1 class="quiz-title">Current Winnings: Rs. {{ current_winnings }}</h1>
+                    <p class="muted">Difficulty: {{ question.difficulty|capitalize }}</p>
+                    <p class="muted">Safe Level Locked: Rs. {{ last_safe_level }}</p>
+                </div>
+                <div class="timer-wrap" id="timerWrap">
+                    <span class="muted">Time Left</span>
+                    {% if timer_seconds is not none %}
+                    <p id="timerValue" class="timer-value">{{ timer_seconds }}</p>
+                    {% else %}
+                    <p id="timerValue" class="timer-value no-timer">No Limit</p>
+                    {% endif %}
+                </div>
+            </header>
+
+            <div class="question-pill">For Rs. {{ current_prize }}</div>
+            <h2 class="question-text">{{ question.question }}</h2>
+
+            <div class="options-grid" id="optionsGrid">
+                {% for option in question.options %}
+                <button class="option-btn" type="button" data-index="{{ loop.index0 }}">
+                    <span class="option-label">{{ ["A", "B", "C", "D"][loop.index0] }}</span>
+                    <span>{{ option }}</span>
+                </button>
+                {% endfor %}
+            </div>
+
+            <div class="action-row">
+                <button
+                    class="btn btn-lifeline"
+                    id="fiftyBtn"
+                    type="button"
+                    {% if used_lifelines.fifty_fifty %}disabled{% endif %}
+                >
+                    50-50
+                </button>
+                <button
+                    class="btn btn-lifeline"
+                    id="audienceBtn"
+                    type="button"
+                    {% if used_lifelines.audience_poll %}disabled{% endif %}
+                >
+                    Audience Poll
+                </button>
+                <button id="quitBtn" class="btn btn-secondary" type="button">Quit Game</button>
+                <button id="nextBtn" class="btn btn-primary" type="button">Lock Answer</button>
+            </div>
+
+            <div class="feedback" id="feedbackText"></div>
+
+            <section id="pollPanel" class="poll-panel hidden">
+                <h3>Audience Poll</h3>
+                <div id="pollBars"></div>
+            </section>
+        </section>
+
+        <aside class="glass-card ladder-card pop-in">
+            <h3>Money Ladder</h3>
+            <ul class="ladder-list">
+                {% for amount in money_ladder %}
+                <li class="ladder-item {% if loop.index0 == question_number - 1 %}active{% endif %} {% if amount in safe_levels %}safe{% endif %}">
+                    <span>Q{{ loop.index }}</span>
+                    <span>Rs. {{ amount }}</span>
+                </li>
+                {% endfor %}
+            </ul>
+        </aside>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
